@@ -1,0 +1,54 @@
+<aside class="sidebar">
+    <!-- 搜索 -->
+    <div class="sidebar-widget">
+        <h3 class="widget-title">🔍 搜索</h3>
+        <form action="{{ url_for('blog.search') }}" method="get" class="sidebar-search">
+            <input type="text" name="q" placeholder="搜索文章..." value="{{ request.args.get('q', '') }}">
+            <button type="submit">搜索</button>
+        </form>
+    </div>
+
+    <!-- 分类 -->
+    {% if categories %}
+    <div class="sidebar-widget">
+        <h3 class="widget-title">📂 分类</h3>
+        <ul class="category-list">
+            {% for cat in categories %}
+            <li>
+                <a href="{{ url_for('blog.category', slug=cat.slug) }}">
+                    {{ cat.name }}
+                    <span class="count">{{ cat.posts.filter_by(is_published=True).count() }}</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- 标签云 -->
+    {% if tags %}
+    <div class="sidebar-widget">
+        <h3 class="widget-title">🏷️ 标签云</h3>
+        <div class="tag-cloud">
+            {% for tag in tags %}
+            <a href="{{ url_for('blog.tag', slug=tag.slug) }}" class="tag">{{ tag.name }}</a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- 最新文章 -->
+    {% if recent_posts %}
+    <div class="sidebar-widget">
+        <h3 class="widget-title">🕒 最新文章</h3>
+        <ul class="recent-posts">
+            {% for rp in recent_posts %}
+            <li>
+                <a href="{{ url_for('blog.post_detail', slug=rp.slug) }}">{{ rp.title }}</a>
+                <span class="date">{{ rp.created_at.strftime('%m-%d') }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</aside>

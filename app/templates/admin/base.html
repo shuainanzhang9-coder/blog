@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}管理后台{% endblock %} - {{ config.BLOG_TITLE }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="admin-body">
+<div class="admin-layout">
+    <!-- 侧边栏 -->
+    <aside class="admin-sidebar">
+        <div class="admin-logo">
+            <span>⚙️</span> 管理后台
+        </div>
+        <nav class="admin-nav">
+            <a href="{{ url_for('admin.index') }}" class="{{ 'active' if request.endpoint == 'admin.index' }}">
+                📊 仪表盘
+            </a>
+            <a href="{{ url_for('admin.posts') }}" class="{{ 'active' if 'post' in request.endpoint }}">
+                📝 文章管理
+            </a>
+            <a href="{{ url_for('admin.new_post') }}">
+                ✏️ 写新文章
+            </a>
+            <a href="{{ url_for('admin.categories') }}" class="{{ 'active' if 'categor' in request.endpoint }}">
+                📂 分类管理
+            </a>
+            <a href="{{ url_for('admin.comments') }}" class="{{ 'active' if 'comment' in request.endpoint }}">
+                💬 评论管理
+            </a>
+            <a href="{{ url_for('admin.users') }}" class="{{ 'active' if 'user' in request.endpoint }}">
+                👥 用户管理
+            </a>
+            <hr>
+            <a href="{{ url_for('blog.index') }}">🌐 查看博客</a>
+            <a href="{{ url_for('auth.logout') }}">🚪 退出登录</a>
+        </nav>
+    </aside>
+
+    <!-- 主内容 -->
+    <div class="admin-main">
+        <header class="admin-topbar">
+            <h1>{% block page_title %}管理后台{% endblock %}</h1>
+            <div class="admin-user">
+                欢迎，{{ current_user.username }}
+            </div>
+        </header>
+
+        <!-- Flash 消息 -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="admin-alert admin-alert-{{ category }}">
+                    {{ message }}
+                    <button onclick="this.parentElement.remove()">×</button>
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="admin-content">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</div>
+</body>
+</html>

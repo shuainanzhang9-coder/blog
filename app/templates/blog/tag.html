@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}#{{ tag.name }} - {{ config.BLOG_TITLE }}{% endblock %}
+{% block content %}
+<div class="container layout-two-col">
+    <div class="main-column">
+        <div class="page-header">
+            <h1>🏷️ 标签：#{{ tag.name }}</h1>
+            <p class="text-muted">共 {{ pagination.total }} 篇文章</p>
+        </div>
+        {% for post in posts %}
+        <article class="post-card">
+            <div class="post-card-body">
+                <div class="post-meta">
+                    <span class="meta-item">📅 {{ post.created_at.strftime('%Y-%m-%d') }}</span>
+                </div>
+                <h2 class="post-title"><a href="{{ url_for('blog.post_detail', slug=post.slug) }}">{{ post.title }}</a></h2>
+                <p class="post-summary">{{ post.body | truncate_html(200) }}</p>
+                <a href="{{ url_for('blog.post_detail', slug=post.slug) }}" class="read-more">阅读全文 →</a>
+            </div>
+        </article>
+        {% else %}
+        <div class="empty-state"><p>该标签下暂无文章</p></div>
+        {% endfor %}
+        {% if pagination.pages > 1 %}
+        <div class="pagination">
+            {% if pagination.has_prev %}<a href="{{ url_for('blog.tag', slug=tag.slug, page=pagination.prev_num) }}" class="page-btn">« 上一页</a>{% endif %}
+            {% if pagination.has_next %}<a href="{{ url_for('blog.tag', slug=tag.slug, page=pagination.next_num) }}" class="page-btn">下一页 »</a>{% endif %}
+        </div>
+        {% endif %}
+    </div>
+    {% include 'blog/_sidebar.html' %}
+</div>
+{% endblock %}

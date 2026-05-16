@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}关于 - {{ config.BLOG_TITLE }}{% endblock %}
+{% block content %}
+<div class="container layout-two-col">
+    <div class="main-column">
+        <div class="about-page">
+            <div class="about-header">
+                <div class="about-avatar">
+                    {% if current_user.is_authenticated %}
+                    <img src="{{ url_for('static', filename='images/' + current_user.avatar) }}" 
+                         onerror="this.style.display='none'" alt="avatar">
+                    {% endif %}
+                    <div class="avatar-placeholder">✍️</div>
+                </div>
+                <h1>关于本博客</h1>
+                <p class="subtitle">{{ config.BLOG_SUBTITLE }}</p>
+            </div>
+            <div class="about-content">
+                <h2>📖 博客介绍</h2>
+                <p>这是一个使用 Python Flask 构建的个人博客系统，记录技术学习和生活点滴。</p>
+                <h2>🛠️ 技术栈</h2>
+                <ul>
+                    <li>后端：Python + Flask</li>
+                    <li>数据库：SQLite / PostgreSQL</li>
+                    <li>前端：原生 HTML + CSS + JavaScript</li>
+                    <li>Markdown 渲染：Python-Markdown</li>
+                    <li>代码高亮：Highlight.js</li>
+                </ul>
+                <h2>📬 联系方式</h2>
+                <p>欢迎通过评论区与我交流！</p>
+            </div>
+        </div>
+    </div>
+    {% include 'blog/_sidebar.html' %}
+</div>
+{% endblock %}

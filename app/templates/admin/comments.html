@@ -1,0 +1,37 @@
+{% extends 'admin/base.html' %}
+{% block page_title %}评论管理{% endblock %}
+{% block content %}
+<table class="admin-table">
+    <thead><tr><th>ID</th><th>内容</th><th>作者</th><th>文章</th><th>状态</th><th>时间</th><th>操作</th></tr></thead>
+    <tbody>
+        {% for comment in comments %}
+        <tr>
+            <td>{{ comment.id }}</td>
+            <td>{{ comment.body[:60] }}{% if comment.body|length > 60 %}...{% endif %}</td>
+            <td>{{ comment.author.username }}</td>
+            <td><a href="{{ url_for('blog.post_detail', slug=comment.post.slug) }}" target="_blank">{{ comment.post.title[:20] }}</a></td>
+            <td><span class="badge {{ 'badge-success' if comment.is_approved else 'badge-warning' }}">{{ '已审核' if comment.is_approved else '待审核' }}</span></td>
+            <td>{{ comment.created_at.strftime('%m-%d %H:%M') }}</td>
+            <td class="action-cell">
+                <form action="{{ url_for('admin.toggle_comment', comment_id=comment.id) }}" method="post" style="display:inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn-sm">{{ '隐藏' if comment.is_approved else '显示' }}</button>
+                </form>
+                <form action="{{ url_for('admin.delete_comment', comment_id=comment.id) }}" method="post" style="display:inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn-sm btn-danger" onclick="return confirm('确认删除？')">删除</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" style="text-align:center">暂无评论</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% if pagination.pages > 1 %}
+<div class="pagination">
+    {% if pagination.has_prev %}<a href="{{ url_for('admin.comments', page=pagination.prev_num) }}" class="page-btn">« 上一页</a>{% endif %}
+    {% if pagination.has_next %}<a href="{{ url_for('admin.comments', page=pagination.next_num) }}" class="page-btn">下一页 »</a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

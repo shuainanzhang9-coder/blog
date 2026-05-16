@@ -1,0 +1,21 @@
+{% extends 'admin/base.html' %}
+{% block page_title %}用户管理{% endblock %}
+{% block content %}
+<table class="admin-table">
+    <thead><tr><th>ID</th><th>用户名</th><th>邮箱</th><th>角色</th><th>文章数</th><th>注册时间</th></tr></thead>
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td><span class="badge {{ 'badge-primary' if user.is_admin else 'badge-secondary' }}">{{ '管理员' if user.is_admin else '普通用户' }}</span></td>
+            <td>{{ user.posts.count() }}</td>
+            <td>{{ user.created_at.strftime('%Y-%m-%d') }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" style="text-align:center">暂无用户</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
